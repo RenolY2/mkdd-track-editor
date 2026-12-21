@@ -65,7 +65,7 @@ bundle_dirname = f'mkdd-track-editor-{version}{version_suffix}-{system}-{arch}'
 bundle_dirpath = os.path.join(build_dirpath, bundle_dirname)
 
 build_exe_options = {
-    "packages": ["OpenGL", "numba", "numpy.core", "numpy.lib.format", "PIL"],
+    "packages": ["OpenGL", "numba", "numpy.core", "numpy.lib.format", "PIL", "shiboken6"],
     "includes": ["widgets"],
     "excludes": ["PySide6.QtWebEngine", "PySide6.QtWebEngineCore"],
     "optimize": 0,
@@ -115,7 +115,7 @@ glob_patterns = (
     '**/*Network*',
     '**/*Qml*',
     '**/*Quick*',
-    '**/*Pdf*',
+    '**/*[Pp]df*',
     '**/*VirtualKeyboard*',
     '**/platforminputcontexts',
     '**/networkinformation',
