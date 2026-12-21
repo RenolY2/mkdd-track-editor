@@ -1,7 +1,7 @@
 llvmlite==0.46.0
 numba==0.64.0
 numpy==2.4.4
-pillow==12.2.0
+pillow==13.0.0
 PyOpenGL==4.0.0
 PySide6==6.12.1
 PySide6_Addons==6.12.1
