@@ -66,7 +66,7 @@ bundle_dirpath = os.path.join(build_dirpath, bundle_dirname)
 
 build_exe_options = {
     "packages": ["OpenGL", "numba", "numpy.core", "numpy.lib.format", "PIL", "shiboken6"],
-    "includes": ["widgets"],
+    "includes": ["widgets", "encodings.shift_jis"],
     "excludes": ["PySide6.QtWebEngine", "PySide6.QtWebEngineCore"],
     "optimize": 0,
     "build_exe": bundle_dirpath,
