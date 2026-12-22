@@ -263,6 +263,17 @@ class Directory(object):
 
         for dirname, dir in self.subdirs.items():
             dir.extract_to(current_dirpath)
+    
+    def extract_files_to(self, path):
+        current_dirpath = path
+
+        for filename, file in self.files.items():
+            filepath = os.path.join(current_dirpath, filename)
+            with open(filepath, "wb") as f:
+                file.dump(f)
+
+        for dirname, dir in self.subdirs.items():
+            dir.extract_to(current_dirpath)
 
 
 class File(BytesIO):
