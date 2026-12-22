@@ -331,6 +331,7 @@ class BolMapViewer(QtOpenGLWidgets.QOpenGLWidget):
 
     def logic(self, delta, diff):
         self.dolphin.logic(self, delta, diff)
+        self.editor.plugins_menu.execute_event("logic_tick", self, delta)
 
     @catch_exception
     def render_loop(self):
@@ -1522,6 +1523,8 @@ class BolMapViewer(QtOpenGLWidgets.QOpenGLWidget):
                 self.models.render_generic_position_colored(self.minimap.corner2,
                                                             self.minimap.corner2 in positions,
                                                             'minimap')
+
+        self.editor.plugins_menu.execute_event("render_post", self)
 
         if gizmo_enabled:
             self.gizmo.render_scaled(gizmo_scale,
