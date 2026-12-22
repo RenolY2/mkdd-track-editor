@@ -2424,6 +2424,7 @@ class GenEditor(QtWidgets.QMainWindow):
             self.setup_collision(verts, faces, collisionfile, alternative_mesh=model)
 
         QtCore.QTimer.singleShot(0, self.update_3d)
+        self.plugins_menu.execute_event("after_load", self, filepath)
 
     def load_arc_file(self, filepath, additional=None):
         with open(filepath, "rb") as f:
@@ -2480,6 +2481,7 @@ class GenEditor(QtWidgets.QMainWindow):
             self.setup_collision(verts, faces, filepath, alternative_mesh=model)
 
         QtCore.QTimer.singleShot(0, self.update_3d)
+        self.plugins_menu.execute_event("after_load", self, filepath)
 
     def setup_bol_file(self, bol_file, filepath, update_config=True):
         self.level_file = bol_file
