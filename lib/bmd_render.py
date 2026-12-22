@@ -44,6 +44,19 @@ def superbmd_to_obj(src):
     os.rename(f'{cached_dir}_tmp', cached_dir)
 
 
+def superbmd(src, dst, *args):
+    command = ["lib/superbmd/SuperBMD.exe", src, dst]
+    command.extend(args)
+    if sys.platform != "win32":
+        command = ["wine"] + command
+
+    with subprocess.Popen(command, stderr=subprocess.PIPE, text=True) as process:
+        _output, error_output = process.communicate()
+        if process.returncode != 0:
+            raise RuntimeError(
+                f'BMD conversion failed (code: {process.returncode}):\n{error_output}')
+
+
 def clear_temp_folder():
     for file in os.listdir("lib/temp/"):
         try:
